@@ -1,0 +1,212 @@
+{
+  "brand": "Plai",
+  "demo": "Demo site: the place, address, prices and terms are made up. Photos from Unsplash.",
+  "seo": {
+    "home": "Plai · Cabins in the Carpathian forest",
+    "cabin": "{name} · Plai",
+    "booking": "Booking · Plai",
+    "stay": "Your stay · Plai",
+    "admin": "Manage · Plai",
+    "lost": "Page not found · Plai",
+    "description": "Three cabins in the Carpathian forest. Free dates, prices and online booking."
+  },
+  "nav": {
+    "main": "Main menu",
+    "cabins": "Cabins",
+    "day": "A day here",
+    "info": "Getting here",
+    "book": "Book",
+    "language": "Language"
+  },
+  "motion": {
+    "on": "Turn animation on",
+    "off": "Turn animation off"
+  },
+  "loading": "Loading…",
+  "retry": "Try again",
+  "hero": {
+    "title": "Three cabins in the Carpathian forest",
+    "cta": "Pick dates"
+  },
+  "night": {
+    "title": "At night ours are the only lit windows on the mountain"
+  },
+  "cabins": {
+    "title": "Choose your house",
+    "text": "Each stands on its own, in its own corner of the forest. No neighbours in sight or earshot.",
+    "guests": "up to {n} guests",
+    "night": "{price} a night",
+    "open": "See the {name} cabin"
+  },
+  "day": {
+    "title": "A day at Plai",
+    "steps": [
+      {
+        "hour": "8:00",
+        "title": "Coffee by the window",
+        "text": "The fog has not lifted yet. The kettle is hot and there is nowhere to rush."
+      },
+      {
+        "hour": "11:00",
+        "title": "A path into the forest",
+        "text": "It starts right at the porch. In the Carpathians, plai is the word for a mountain path."
+      },
+      {
+        "hour": "16:30",
+        "title": "The hot tub",
+        "text": "The water heats over firewood while you walk. Snow all around, and you are warm."
+      },
+      {
+        "hour": "21:00",
+        "title": "Fire in the stove",
+        "text": "The wood is already stacked. All that is left is tea, a blanket and talking late."
+      }
+    ]
+  },
+  "dates": {
+    "title": "When are you coming?",
+    "text": "Pick a house, the day you arrive and the day you leave. Crossed-out nights are taken.",
+    "next": "Continue",
+    "cabin": "House"
+  },
+  "calendar": {
+    "prev": "Previous month",
+    "next": "Next month",
+    "from": "Arrival",
+    "to": "Departure",
+    "pickFrom": "Pick the day you arrive",
+    "pickTo": "Now the day you leave",
+    "clear": "Clear dates",
+    "taken": "taken"
+  },
+  "nights": {
+    "one": "{n} night",
+    "few": "{n} nights",
+    "many": "{n} nights",
+    "other": "{n} nights"
+  },
+  "info": {
+    "title": "Before you set off",
+    "in": "Check-in",
+    "inValue": "from 15:00",
+    "out": "Check-out",
+    "outValue": "by 11:00",
+    "cancel": "Cancelling",
+    "cancelValue": "free until the day before arrival",
+    "pay": "Payment",
+    "payValue": "on arrival",
+    "address": "Address",
+    "addressValue": "7 Lisova St, Demonstratsiine village",
+    "phone": "Phone"
+  },
+  "cabin": {
+    "has": "In the house",
+    "area": "{n} m²",
+    "dates": "Free dates",
+    "others": "Other cabins",
+    "all": "All cabins"
+  },
+  "booking": {
+    "title": "Booking",
+    "where": "House",
+    "when": "Dates",
+    "who": "Guests",
+    "contacts": "Contacts",
+    "guests": "Number of guests",
+    "less": "Fewer guests",
+    "more": "More guests",
+    "tub": "Hot tub",
+    "tubText": "{price} for the whole stay. We light it on the evening that suits you.",
+    "name": "Name",
+    "phone": "Phone",
+    "phoneHint": "We will call to confirm your arrival time.",
+    "comment": "Note (optional)",
+    "agree": "I agree that the place keeps my name and phone for this booking.",
+    "total": "Total",
+    "noDates": "not picked",
+    "submit": "Book",
+    "sending": "Booking…",
+    "pay": "You pay on arrival, nothing is charged now.",
+    "tooLong": "{n} nights at most in one stay."
+  },
+  "stay": {
+    "booked": "See you soon",
+    "cancelled": "Booking cancelled",
+    "done": "Thank you for staying",
+    "no_show": "You did not arrive",
+    "keep": "Save this page: the link lets you view or cancel the booking.",
+    "cancel": "Cancel booking",
+    "sure": "Really cancel?",
+    "yes": "Yes, cancel",
+    "no": "No, we are coming",
+    "again": "Pick other dates",
+    "total": "{price}, paid on arrival",
+    "tub": "with the hot tub",
+    "missing": "There is no such booking. Check the link."
+  },
+  "lost": {
+    "title": "The path ends here",
+    "text": "There is no such page.",
+    "home": "Back to the home page"
+  },
+  "admin": {
+    "title": "Manage",
+    "password": "Password",
+    "login": "Sign in",
+    "logout": "Sign out",
+    "stays": "Bookings",
+    "empty": "No upcoming bookings.",
+    "status": "Status",
+    "statuses": {
+      "booked": "Booked",
+      "done": "Stayed",
+      "no_show": "No-show",
+      "cancelled": "Cancelled"
+    },
+    "off": "Closed",
+    "open": "Open dates",
+    "close": "Close dates",
+    "reason": "Reason (optional)",
+    "prices": "Cabins and prices",
+    "price": "Price per night, ₴",
+    "active": "Show on the site",
+    "save": "Save",
+    "saved": "Saved",
+    "tub": "hot tub"
+  },
+  "errors": {
+    "network": "No connection. Check the internet and try again.",
+    "server_error": "Something broke on our side. Try again in a minute.",
+    "invalid": "Check the marked fields.",
+    "required": "Fill in this field.",
+    "phone_field": "The number needs 9 to 15 digits.",
+    "dates_field": "Pick the day you arrive and the day you leave.",
+    "guests_field": "Too many guests for this house.",
+    "dates_taken": "Someone has just taken these dates. Please pick others.",
+    "cabin_gone": "This house is not available now. Pick another.",
+    "too_many": "Too many attempts. Try again later.",
+    "too_many_stays": "This number already has three bookings. Please call us.",
+    "too_late": "It is too late to cancel. Please call us.",
+    "bad_range": "Check the dates: from today on, departure after arrival.",
+    "wrong_password": "Wrong password.",
+    "unauthorized": "Sign in again.",
+    "admin_not_configured": "The admin password is not set on the server yet.",
+    "not_found": "Not found."
+  },
+  "photos": {
+    "vatra-1": "A house with a lit glass front and a fire pit in the evening",
+    "vatra-2": "A wooden room with a hanging stove and a kitchen",
+    "vatra-3": "A living room with string lights and sun in the window",
+    "smereka-1": "An A-frame cabin among snowy spruces",
+    "smereka-2": "A bed under the roof, mountains outside",
+    "smereka-3": "Morning sun in a bedroom under the sloping roof",
+    "tysha-1": "A glass house at night with the light on",
+    "tysha-2": "A cast-iron stove between glass walls, forest around",
+    "tysha-3": "A bed by a large window into the forest",
+    "day-1": "Coffee and a cup on the window sill",
+    "day-2": "A forest road in the fog",
+    "day-3": "A hot tub in the snow",
+    "day-4": "Fire in the stove, tea on the table",
+    "lost": "A foggy forest"
+  }
+}
