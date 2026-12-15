@@ -2,6 +2,8 @@
 
 Demo site of three cabins in the Carpathian forest: availability calendar, booking, cancelling by a private link, admin page. Ukrainian and English. The place, prices and terms are made up.
 
+Live: https://plai-cabins.kirilion4ik0608.workers.dev
+
 Vue 3, GSAP, Cloudflare Worker, D1.
 
 ## Run locally

@@ -5,3 +5,5 @@ dist/
 *.log
 .impeccable/
 .playwright-mcp/
+
+.prod-admin-password
