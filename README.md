@@ -22,5 +22,5 @@ Site: http://localhost:5181, admin: http://localhost:5181/uk/admin (the password
 - One row per taken night in `nights`, primary key (cabin, date): two guests cannot get the same night.
 - Cabins and prices come from `worker/schema.sql` on the first run, later from the admin page.
 - Before deploying set your own `ADMIN_PASSWORD` as a secret: `npx wrangler secret put ADMIN_PASSWORD`.
-- Animation follows the system setting; the switch is in the footer, `?motion=on` forces it.
+- Animation is on from the first visit, even when the system asks for reduced motion; the switch in the footer or `?motion=off` turns it off.
 - Photos: [docs/photo-sources.md](docs/photo-sources.md).

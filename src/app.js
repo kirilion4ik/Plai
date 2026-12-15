@@ -53,13 +53,12 @@ export async function loadShop() {
   }
 }
 
-// ---------- motion: the system setting decides until the visitor uses the switch (or opens a ?motion=on link)
+// ---------- motion: always on at first, by the owner's choice; the switch in the footer (or a ?motion=off link) turns it off
 
 const KEY = 'plai_motion'
 const asked = new URLSearchParams(location.search).get('motion')
 if (asked === 'on' || asked === 'off') localStorage.setItem(KEY, asked)
-const choice = localStorage.getItem(KEY)
-export const calm = choice ? choice === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches
+export const calm = localStorage.getItem(KEY) === 'off'
 document.documentElement.classList.toggle('calm', calm)
 export function setMotion(on) {
   localStorage.setItem(KEY, on ? 'on' : 'off')
