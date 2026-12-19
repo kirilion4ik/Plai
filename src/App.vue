@@ -1,13 +1,13 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
-import { LOCALES, ScrollTrigger, calm, fog, locale, setMotion, t } from './app.js'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
+import { LOCALES, ScrollTrigger, calm, fog, locale, portfolio, setMotion, t } from './app.js'
 
 const route = useRoute()
-const router = useRouter()
 const veil = ref(null)
 const admin = computed(() => route.name === 'admin')
-const switchTo = (l) => router.replace({ name: route.name || 'home', params: { ...route.params, locale: l }, query: route.query })
+// The same page in the other language, with its choices and its place
+const there = (l) => ({ name: route.name || 'home', params: { ...route.params, locale: l }, query: route.query, hash: route.hash })
 
 // The header lies on the photo at the top, leaves while reading down and comes back on the way up.
 const top = ref(true)
@@ -46,9 +46,9 @@ onBeforeUnmount(() => {
       <RouterLink v-for="h in ['cabins', 'day', 'info']" :key="h" :to="{ name: 'home', params: { locale }, hash: `#${h}` }">{{ t(`nav.${h}`) }}</RouterLink>
     </nav>
     <div class="langs" role="group" :aria-label="t('nav.language')">
-      <button v-for="l in LOCALES" :key="l" type="button" :lang="l" :aria-pressed="l === locale" @click="switchTo(l)">{{ l === 'uk' ? 'Укр' : 'Eng' }}</button>
+      <RouterLink v-for="l in LOCALES" :key="l" :to="there(l)" replace :lang="l" :hreflang="l">{{ l === 'uk' ? 'Укр' : 'Eng' }}</RouterLink>
     </div>
-    <RouterLink v-if="!admin" class="book" :to="{ name: 'booking', params: { locale } }">{{ t('nav.book') }}</RouterLink>
+    <RouterLink v-if="!admin" class="book" :to="{ name: 'booking', params: { locale }, query: { cabin: route.params.slug || route.query.cabin, from: route.query.from, to: route.query.to } }">{{ t('nav.book') }}</RouterLink>
   </header>
 
   <main><RouterView /></main>
@@ -63,6 +63,7 @@ onBeforeUnmount(() => {
     </div>
     <div class="foot__wood">
       <p class="foot__demo">{{ t('demo') }}</p>
+      <a class="link" :href="portfolio()">{{ t('back') }}</a>
       <button class="link" type="button" @click="setMotion(calm)">{{ calm ? t('motion.on') : t('motion.off') }}</button>
     </div>
   </footer>
@@ -92,8 +93,8 @@ onBeforeUnmount(() => {
 .links a:hover, .book:hover { background-size: 100% 1.5px; }
 .langs { display: flex; margin-left: auto; }
 .links + .langs { margin-left: 0; }
-.langs button { min-width: 44px; min-height: 44px; border: 0; background: none; font-size: 1rem; font-weight: 600; }
-.langs button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1.5px; }
+.langs a { display: inline-grid; place-items: center; color: inherit; text-decoration: none; min-width: 44px; min-height: 44px; border: 0; background: none; font-size: 1rem; font-weight: 600; }
+.langs a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1.5px; }
 
 .foot { position: relative; overflow: hidden; background: linear-gradient(var(--fog), var(--mist)); }
 .foot__info { display: grid; gap: clamp(2rem, 4vw, 3.5rem); padding: clamp(5rem, 11vw, 10rem) var(--edge) 0; }

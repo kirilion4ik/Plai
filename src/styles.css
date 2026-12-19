@@ -38,6 +38,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 ::selection { background: var(--ember); color: var(--night); }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 3px; }
+[tabindex='-1']:focus { outline: none; }
 main { min-height: 100svh; }
 
 .num { font-variant-numeric: lining-nums tabular-nums; }

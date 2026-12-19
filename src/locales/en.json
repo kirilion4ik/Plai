@@ -1,10 +1,19 @@
 {
   "brand": "Plai",
+  "back": "All work by Kirilion",
+  "demoNote": {
+    "title": "This is a demo.",
+    "text": "Please do not enter a real name, phone number or address. Nobody handles the request.",
+    "fill": "Fill in made-up details",
+    "name": "Test Demo",
+    "address": "1 Demo Street"
+  },
   "demo": "Demo site: the place, address, prices and terms are made up. Photos from Unsplash.",
   "seo": {
     "home": "Plai · Cabins in the Carpathian forest",
     "cabin": "{name} · Plai",
     "booking": "Booking · Plai",
+    "bookingText": "Choose a cabin, dates and the number of guests. The rate, nights and full total are shown right away.",
     "stay": "Your stay · Plai",
     "admin": "Manage · Plai",
     "lost": "Page not found · Plai",
@@ -25,6 +34,8 @@
   "loading": "Loading…",
   "retry": "Try again",
   "hero": {
+    "prev": "Previous cabin",
+    "next": "Next cabin",
     "title": "Three cabins in the Carpathian forest",
     "cta": "Pick dates"
   },
@@ -70,6 +81,7 @@
     "cabin": "House"
   },
   "calendar": {
+    "dropped": "Your dates are taken in this cabin.",
     "prev": "Previous month",
     "next": "Next month",
     "from": "Arrival",
@@ -107,6 +119,8 @@
     "all": "All cabins"
   },
   "booking": {
+    "rate": "Rate",
+    "next": "The cabin and dates are set. Add contacts and press the booking button.",
     "title": "Booking",
     "where": "House",
     "when": "Dates",

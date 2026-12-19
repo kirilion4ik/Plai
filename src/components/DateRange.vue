@@ -9,8 +9,10 @@ const from = defineModel('from', { type: String, default: '' })
 const to = defineModel('to', { type: String, default: '' })
 
 const busy = computed(() => new Set(props.taken))
-const month = ref(0)
+// The calendar opens on the month of the chosen dates
+const month = ref(from.value > shop.today ? Math.max(0, (Number(from.value.slice(0, 4)) - Number(shop.today.slice(0, 4))) * 12 + Number(from.value.slice(5, 7)) - Number(shop.today.slice(5, 7))) : 0)
 const hover = ref('')
+const dropped = ref(false)
 const choosingEnd = computed(() => !!from.value && !to.value)
 const free = (d) => d >= shop.today && d < shop.last && !busy.value.has(d)
 const limit = computed(() => {
@@ -29,6 +31,7 @@ function pick(d) {
     from.value = d
     to.value = ''
   }
+  dropped.value = false
   hover.value = ''
 }
 function clear() {
@@ -38,7 +41,9 @@ function clear() {
 watch(() => props.taken, () => {
   if (!from.value) return
   const end = to.value
-  if (!free(from.value) || (end && (end <= from.value || end > limit.value))) clear()
+  if (free(from.value) && !(end && (end <= from.value || end > limit.value))) return
+  clear()
+  dropped.value = true
 }, { immediate: true })
 
 const months = computed(() => {
@@ -66,7 +71,7 @@ const state = (d) => ({
     <div class="cal__head">
       <p aria-live="polite">
         <template v-if="from && to">{{ day(from) }} – {{ day(to) }}, {{ nightsText(nightsOf(from, to)) }}</template>
-        <template v-else>{{ t(from ? 'calendar.pickTo' : 'calendar.pickFrom') }}</template>
+        <template v-else><strong v-if="dropped">{{ t('calendar.dropped') }} </strong>{{ t(from ? 'calendar.pickTo' : 'calendar.pickFrom') }}</template>
       </p>
       <button v-if="from" class="link" type="button" @click="clear">{{ t('calendar.clear') }}</button>
       <div class="cal__nav">
@@ -111,6 +116,7 @@ h3::first-letter { text-transform: uppercase; }
 .grid .end::before { opacity: 1; right: 50%; }
 .grid button span { display: grid; place-items: center; height: 100%; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; transition: background-color 0.2s; }
 .grid button:hover:not(:disabled) span { background: color-mix(in srgb, currentColor 14%, transparent); }
+.grid .start span, .grid .end span { text-decoration: underline; text-underline-offset: 0.2em; }
 .grid .start span, .grid .end span, .grid .start:hover:not(:disabled) span, .grid .end:hover:not(:disabled) span { background: var(--mark); color: var(--on); }
 .grid button:disabled { font-weight: 400; color: color-mix(in srgb, currentColor 45%, transparent); cursor: default; }
 .grid .busy { text-decoration: line-through; }

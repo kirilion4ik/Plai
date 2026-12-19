@@ -1,21 +1,28 @@
 <script setup>
 import { computed, ref, watch, watchEffect } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { loadShop, locale, money, nightsOf, nightsText, shop, t, tr, useReveal } from '../app.js'
+import { head } from '../page.js'
 import DateRange from '../components/DateRange.vue'
 import Photo from '../components/Photo.vue'
 import LostView from './LostView.vue'
 
 const route = useRoute()
 const root = ref(null)
-const from = ref('')
-const to = ref('')
+const router = useRouter()
+const from = ref(String(route.query.from || ''))
+const to = ref(String(route.query.to || ''))
 const cabin = computed(() => shop.cabins.find((c) => c.slug === route.params.slug))
 const others = computed(() => shop.cabins.filter((c) => c !== cabin.value))
 const nights = computed(() => nightsOf(from.value, to.value))
 useReveal(root, () => cabin.value?.slug)
 watch(() => route.params.slug, () => { from.value = to.value = '' })
-watchEffect(() => { if (cabin.value && route.name === 'cabin') document.title = t('seo.cabin', { name: tr(cabin.value, 'name') }) })
+watch([from, to], ([a, b]) => { if (route.name === 'cabin') router.replace({ query: { from: a || undefined, to: b || undefined }, hash: route.hash }) })
+watchEffect(() => {
+  if (route.name !== 'cabin' || shop.state === 'loading') return
+  const c = cabin.value
+  head({ path: route.path, locale: locale.value, title: t('seo.cabin', { name: c ? tr(c, 'name') : t('lost.title') }), text: c ? `${tr(c, 'line')} ${t('cabins.guests', { n: c.guests })}, ${t('cabins.night', { price: money(c.price) })}.` : t('lost.text'), site: t('brand'), hidden: !c })
+})
 </script>
 
 <template>
@@ -28,7 +35,7 @@ watchEffect(() => { if (cabin.value && route.name === 'cabin') document.title = 
       <div class="top__text">
         <h1>{{ tr(cabin, 'name') }}</h1>
         <p>{{ tr(cabin, 'line') }}</p>
-        <a class="btn" href="#free">{{ t('cabin.dates') }}</a>
+        <RouterLink class="btn" :to="{ query: route.query, hash: '#free' }">{{ t('cabin.dates') }}</RouterLink>
       </div>
     </section>
 
@@ -38,6 +45,7 @@ watchEffect(() => { if (cabin.value && route.name === 'cabin') document.title = 
         <h2>{{ t('cabin.has') }}</h2>
         <ul><li v-for="h in tr(cabin, 'has').split('|')" :key="h">{{ h }}</li></ul>
         <p class="num">{{ t('cabins.guests', { n: cabin.guests }) }}, {{ t('cabin.area', { n: cabin.area }) }}</p>
+        <p>{{ t('info.in') }} {{ t('info.inValue') }}, {{ t('info.out').toLowerCase() }} {{ t('info.outValue') }}. {{ t('info.pay') }} {{ t('info.payValue') }}.</p>
       </div>
     </section>
 
@@ -51,7 +59,7 @@ watchEffect(() => { if (cabin.value && route.name === 'cabin') document.title = 
         <h2 data-rise>{{ t('cabin.dates') }}</h2>
         <p class="price num">{{ t('cabins.night', { price: money(cabin.price) }) }}</p>
       </div>
-      <div>
+      <div :data-live="t('loading')">
         <DateRange v-model:from="from" v-model:to="to" :taken="cabin.taken" />
         <div class="free__go">
           <RouterLink v-if="nights" class="btn" :to="{ name: 'booking', params: { locale }, query: { cabin: cabin.slug, from, to } }">{{ t('nav.book') }}</RouterLink>

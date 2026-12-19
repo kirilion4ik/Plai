@@ -13,9 +13,9 @@ export { gsap, ScrollTrigger }
 const texts = { uk, en }
 export const LOCALES = ['uk', 'en']
 export const locale = ref('uk')
-export function t(key, vars = {}) {
+export function t(key, vars = {}, other = key) {
   const s = key.split('.').reduce((o, k) => o?.[k], texts[locale.value])
-  return typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (_, k) => vars[k]) : s ?? key
+  return typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (_, k) => vars[k]) : s ?? other
 }
 export const tr = (row, field) => row?.[`${field}_${locale.value}`] ?? ''
 const tag = computed(() => (locale.value === 'uk' ? 'uk-UA' : 'en-GB'))
@@ -53,17 +53,24 @@ export async function loadShop() {
   }
 }
 
-// ---------- motion: always on at first, by the owner's choice; the switch in the footer (or a ?motion=off link) turns it off
+// ---------- motion: the system setting decides until the visitor uses the switch. index.html reads both before the first paint.
 
 const KEY = 'plai_motion'
 const asked = new URLSearchParams(location.search).get('motion')
 if (asked === 'on' || asked === 'off') localStorage.setItem(KEY, asked)
-export const calm = localStorage.getItem(KEY) === 'off'
-document.documentElement.classList.toggle('calm', calm)
+export const calm = document.documentElement.classList.contains('calm')
+export const hushed = calm && !localStorage.getItem(KEY) // off only because of the system
 export function setMotion(on) {
   localStorage.setItem(KEY, on ? 'on' : 'off')
-  location.href = location.pathname
+  const url = new URL(location.href)
+  url.searchParams.delete('motion')
+  history.replaceState(history.state, '', url)
+  location.reload()
 }
+
+// ---------- way back to the portfolio
+
+export const portfolio = () => `https://kirilion${import.meta.env.VITE_COPY ?? ''}.kirilion4ik0608.workers.dev/${locale.value}#plai`
 
 // Photos open like a curtain and drift inside their frames, text rises. `key` re-runs it when the content is replaced.
 // A nested component mounts first and takes its own elements, the page skips them.
