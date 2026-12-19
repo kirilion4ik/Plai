@@ -214,4 +214,5 @@ html:not(.calm) .night { visibility: hidden; }
   .day--calm ol { grid-template-columns: 1fr; }
   .day--calm .photo { aspect-ratio: 4 / 3; }
 }
+@media (max-height: 560px) and (orientation: landscape) { .scene { min-height: 0; } }
 </style>

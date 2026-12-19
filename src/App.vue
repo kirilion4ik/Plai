@@ -123,6 +123,7 @@ onBeforeUnmount(() => {
   .links { display: none; }
   .links + .langs { margin-left: auto; }
   .bar { gap: 0.8rem; }
+  .brand, .foot dd a { display: inline-flex; align-items: center; min-height: 44px; }
   .foot dl { grid-template-columns: 1fr 1fr; }
   .foot dl > div:nth-child(n + 5) { grid-column: 1 / -1; }
   .foot dd { max-width: none; }
