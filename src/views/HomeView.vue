@@ -1,8 +1,8 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 import { SplitText } from 'gsap/SplitText'
-import { ScrollTrigger, calm, gsap, loadShop, locale, shop, t, tr, useReveal } from '../app.js'
+import { ScrollTrigger, calm, gsap, loadShop, locale, money, shop, t, tr, useReveal } from '../app.js'
 import CabinSpread from '../components/CabinSpread.vue'
 import DateRange from '../components/DateRange.vue'
 import Photo from '../components/Photo.vue'
@@ -10,7 +10,10 @@ import Photo from '../components/Photo.vue'
 gsap.registerPlugin(SplitText)
 
 const root = ref(null)
+const route = useRoute()
 const chosen = ref(1)
+// A card leads to the calendar with its own house in the address
+watch(() => [route.query.cabin, shop.cabins], ([slug, list]) => { chosen.value = list.find((c) => c.slug === slug)?.id || chosen.value }, { immediate: true })
 const from = ref('')
 const to = ref('')
 const cabin = computed(() => shop.cabins.find((c) => c.id === chosen.value) || shop.cabins[0])
@@ -28,13 +31,14 @@ onMounted(() => {
       gsap.fromTo(split.words, { autoAlpha: 0, filter: 'blur(18px)', y: 24 }, { autoAlpha: 1, filter: 'blur(0px)', y: 0, duration: 1.8, stagger: 0.13, ease: 'power2.out', clearProps: 'filter' })
       gsap.set('.hero h1', { autoAlpha: 1 })
     }))
+    gsap.from('.hero .homes', { yPercent: 40, duration: 1.6, delay: 0.5, ease: 'power3.out' })
     gsap.fromTo('.hero .drift', { xPercent: -12 }, { xPercent: 12, duration: 26, ease: 'sine.inOut', yoyo: true, repeat: -1 })
 
     // One walk: fog, through the spruces, and the lit house in the clearing.
     gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 0.6 } })
       .to('.hero .mist', { scale: 1.14, duration: 5 }, 0)
       .to('.hero .title', { yPercent: 90, autoAlpha: 0, duration: 3 }, 0)
-      .to('.hero .go', { autoAlpha: 0, y: -40, duration: 1 }, 0)
+      .to('.hero .go, .hero .homes', { autoAlpha: 0, y: -40, duration: 1 }, 0)
       .to('.hero .trees', { scale: 2.3, yPercent: 8, duration: 5, ease: 'power1.in' }, 0)
       .fromTo('.hero .night', { autoAlpha: 0 }, { autoAlpha: 1, duration: 2 }, 3.2)
       .fromTo('.hero .night img', { scale: 1.35 }, { scale: 1, duration: 5.2, ease: 'power1.out' }, 3.2)
@@ -72,6 +76,9 @@ onBeforeUnmount(() => {
         <img class="drift" src="/photos/drift.webp" alt="" />
         <img class="layer trees" src="/photos/trees.webp" srcset="/photos/trees-m.webp 1400w, /photos/trees.webp 2600w" sizes="max(100vw, 150vh)" alt="" fetchpriority="high" />
         <a class="btn go" href="#dates">{{ t('hero.cta') }}</a>
+        <ul class="homes">
+          <li v-for="c in shop.cabins" :key="c.id"><RouterLink :to="{ name: 'home', params: { locale }, query: { cabin: c.slug }, hash: '#dates' }"><Photo :name="`${c.slug}-1`" :at="c.slug === 'smereka' ? '50% 66%' : '42% 50%'" sizes="(max-width: 860px) 33vw, 17vw" eager /><strong>{{ tr(c, 'name') }}</strong><span class="num">{{ t('cabins.night', { price: money(c.price) }) }}</span></RouterLink></li>
+        </ul>
         <div class="night">
           <Photo name="vatra-1" at="38% 50%" eager />
           <h2>{{ t('night.title') }}</h2>
@@ -132,7 +139,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.hero { height: 340svh; background: var(--night); }
+.hero { height: 240svh; background: var(--night); }
 .scene { position: sticky; top: 0; height: 100svh; min-height: 480px; overflow: hidden; background: var(--mist); }
 .layer { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 70% 100%; }
 .mist { transform-origin: 50% 0; }
@@ -142,6 +149,13 @@ onBeforeUnmount(() => {
 html:not(.calm) .title h1 { visibility: hidden; }
 .drift { position: absolute; left: -10%; bottom: 22%; width: 120%; max-width: none; height: 42%; opacity: 0.75; pointer-events: none; }
 .go { position: absolute; left: var(--edge); bottom: clamp(1.6rem, 6svh, 4rem); }
+.homes { position: absolute; right: var(--edge); bottom: clamp(1.6rem, 6svh, 4rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; width: min(56vw, 46rem); color: var(--fog); }
+.homes a { position: relative; display: grid; align-content: end; height: min(31svh, 17rem); padding: 0.8rem 1rem; overflow: hidden; border-radius: 4px; text-decoration: none; isolation: isolate; }
+.homes .photo { position: absolute; inset: 0; z-index: -1; }
+.homes .photo::after { content: ''; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(7 13 11 / 0.88)); }
+.homes :deep(img) { transition: transform 1.4s var(--ease); }
+.homes a:hover :deep(img) { transform: scale(1.06); }
+.homes strong { font-size: clamp(1.4rem, 2.3vw, 2.1rem); font-weight: 400; line-height: 1.1; }
 .night { position: absolute; inset: 0; }
 html:not(.calm) .night { visibility: hidden; }
 .night .photo { position: absolute; inset: 0; }
@@ -152,6 +166,7 @@ html:not(.calm) .night { visibility: hidden; }
 .calm .layer { height: 100svh; }
 .calm .scene::before { content: ''; display: block; height: 100svh; }
 .calm .go { bottom: auto; top: calc(100svh - 54px - clamp(1.6rem, 6svh, 4rem)); }
+.calm .homes { bottom: auto; top: calc(100svh - min(31svh, 17rem) - clamp(1.6rem, 6svh, 4rem)); }
 .calm .drift { display: none; }
 .calm .night { position: relative; height: 100svh; }
 
@@ -203,6 +218,12 @@ html:not(.calm) .night { visibility: hidden; }
 
 @media (max-width: 860px) {
   .layer { object-position: 88% 100%; }
+  .homes { left: var(--edge); bottom: 6rem; gap: 0.5rem; width: auto; }
+  .homes a { height: 25svh; padding: 0.6rem; }
+  .calm .homes { top: calc(75svh - 6rem); }
+  .homes span:not(.photo) { font-size: 0.95rem; line-height: 1.25; }
+  .calm .go { top: calc(100svh - 54px - 1.4rem); }
+  .go { bottom: 1.4rem; }
   .intro, .dates__body { grid-template-columns: 1fr; }
   .day__stage { grid-template-columns: 1fr; grid-template-rows: 60svh 1fr; }
   .shots { grid-area: 1 / 1; }
